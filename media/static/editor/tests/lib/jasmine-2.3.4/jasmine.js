@@ -297,7 +297,7 @@ getJasmineRequireObj().Spec = function(j$) {
     this.id = attrs.id;
     this.description = attrs.description || '';
     this.queueableFn = attrs.queueableFn;
-    this.beforeAndAfterFns = attrs.beforeAndAfterFns || function() { return {befores: [], afters: []}; };
+    this.beforeAndAfterFns = attrs.beforeAndAfterFns || function() { return {before: [], afters: []}; };
     this.userContext = attrs.userContext || function() { return {}; };
     this.onStart = attrs.onStart || function() {};
     this.getSpecName = attrs.getSpecName || function() { return ''; };
@@ -348,7 +348,7 @@ getJasmineRequireObj().Spec = function(j$) {
     }
 
     var fns = this.beforeAndAfterFns();
-    var allFns = fns.befores.concat(this.queueableFn).concat(fns.afters);
+    var allFns = fns.before.concat(this.queueableFn).concat(fns.afters);
 
     this.queueRunnerFactory({
       queueableFns: allFns,
@@ -552,18 +552,18 @@ getJasmineRequireObj().Env = function(j$) {
 
     var beforeAndAfterFns = function(suite) {
       return function() {
-        var befores = [],
+        var before = [],
           afters = [];
 
         while(suite) {
-          befores = befores.concat(suite.beforeFns);
+          before = before.concat(suite.beforeFns);
           afters = afters.concat(suite.afterFns);
 
           suite = suite.parentSuite;
         }
 
         return {
-          befores: befores.reverse(),
+          before: before.reverse(),
           afters: afters
         };
       };
@@ -668,7 +668,7 @@ getJasmineRequireObj().Env = function(j$) {
       });
 
       if(!processor.processTree().valid) {
-        throw new Error('Invalid order: would cause a beforeAll or afterAll to be run multiple times');
+        throw new Error('Invalid order: would cause a beforeAll or after all to be run multiple times');
       }
 
       reporter.jasmineStarted({
@@ -714,7 +714,7 @@ getJasmineRequireObj().Env = function(j$) {
       return suite;
     };
 
-    this.xdescribe = function(description, specDefinitions) {
+    this.describe = function(description, specDefinitions) {
       var suite = this.describe(description, specDefinitions);
       suite.disable();
       return suite;
@@ -869,8 +869,8 @@ getJasmineRequireObj().Env = function(j$) {
       });
     };
 
-    this.afterAll = function(afterAllFunction, timeout) {
-      currentDeclarationSuite.afterAll({
+    this.after all = function(afterAllFunction, timeout) {
+      currentDeclarationSuite.after all({
         fn: afterAllFunction,
         timeout: function() { return timeout || j$.DEFAULT_TIMEOUT_INTERVAL; }
       });
@@ -2042,7 +2042,7 @@ getJasmineRequireObj().Suite = function(j$) {
     this.afterFns.unshift(fn);
   };
 
-  Suite.prototype.afterAll = function(fn) {
+  Suite.prototype.after all = function(fn) {
     this.afterAllFns.push(fn);
   };
 
@@ -2636,7 +2636,7 @@ getJasmineRequireObj().matchersUtil = function(j$) {
     }
 
     // Identical objects are equal. `0 === -0`, but they aren't identical.
-    // See the [Harmony `egal` proposal](http://wiki.ecmascript.org/doku.php?id=harmony:egal).
+    // See the [Harmony `equal` proposal](http://wiki.ecmascript.org/doku.php?id=harmony:equal).
     if (a === b) { return a !== 0 || 1 / a == 1 / b; }
     // A strict comparison is necessary because `null == undefined`.
     if (a === null || b === null) { return a === b; }
@@ -2649,7 +2649,7 @@ getJasmineRequireObj().matchersUtil = function(j$) {
         // equivalent to `new String("5")`.
         return a == String(b);
       case '[object Number]':
-        // `NaN`s are equivalent, but non-reflexive. An `egal` comparison is performed for
+        // `NaN`s are equivalent, but non-reflexive. An `equal` comparison is performed for
         // other numeric values.
         return a != +a ? b != +b : (a === 0 ? 1 / a == 1 / b : a == +b);
       case '[object Date]':
@@ -3219,8 +3219,8 @@ getJasmineRequireObj().interface = function(jasmine, env) {
       return env.describe(description, specDefinitions);
     },
 
-    xdescribe: function(description, specDefinitions) {
-      return env.xdescribe(description, specDefinitions);
+    describe: function(description, specDefinitions) {
+      return env.describe(description, specDefinitions);
     },
 
     fdescribe: function(description, specDefinitions) {
@@ -3251,8 +3251,8 @@ getJasmineRequireObj().interface = function(jasmine, env) {
       return env.beforeAll.apply(env, arguments);
     },
 
-    afterAll: function() {
-      return env.afterAll.apply(env, arguments);
+    after all: function() {
+      return env.after all.apply(env, arguments);
     },
 
     expect: function(actual) {

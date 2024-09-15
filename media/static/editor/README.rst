@@ -57,7 +57,7 @@ Directly next to the four large buttons are four smaller icons. In the first
 column are zoom in and zoom out buttons that make it easy for teachers to
 display code via a projector. In the second column the top icon indicates the
 script's status (changed, saved locally, saved to the cloud) and the other,
-shaped like a bug, will display a log of the events that occured during the
+shaped like a bug, will display a log of the events that occurred during the
 current session of using the editor.
 
 In other TouchDevelop editors there are "compile" and "run" buttons. These

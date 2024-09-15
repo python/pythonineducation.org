@@ -247,17 +247,17 @@
       return ret;
     };
     bindData = function(ZenCode, el, data) {
-      var datas, i, split;
+      var data, i, split;
       if (ZenCode.search(regDatas) === 0) {
         return el;
       }
-      datas = ZenCode.match(regDatas);
-      if (datas === null) {
+      data = ZenCode.match(regDatas);
+      if (data === null) {
         return el;
       }
       i = 0;
-      while (i < datas.length) {
-        split = regData.exec(datas[i]);
+      while (i < data.length) {
+        split = regData.exec(data[i]);
         if (split[3] === undefined) {
           $(el).data(split[1], data[split[1]]);
         } else {

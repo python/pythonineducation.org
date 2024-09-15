@@ -69,7 +69,7 @@ works:
   ``page_de.html``. These pages should contain the localised header and footer.
 * In the ``content/`` directory of this repository are directories named after
   the ISO 639-1 language code. They contain the content for this website in
-  the langauge referenced by the language code in the name of the directory.
+  the language referenced by the language code in the name of the directory.
   For example, the English content is found in the ``content/en/`` directory
   whereas the German content is in ``content/de/``. You must make sure that
   the ``type`` field in the YAML header for the content is set to the correct

@@ -8,7 +8,7 @@
     font-size: 22px;
 }
 
-/* Re-usable, generic rules */
+/* Reusable, generic rules */
 .hidden {
   display: none !important;
 }
